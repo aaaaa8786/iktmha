@@ -7,7 +7,72 @@ const LIFELINES = [
   { id: "pit", label: "الحفرة" }
 ];
 
-const CATEGORIES = [
+const EXTRA_CATEGORY_SPECS = [
+  ["world_football", "كورة عالمية", "sports", "🌍"],
+  ["ucl", "دوري الأبطال", "sports", "🏆"],
+  ["world_cup", "كأس العالم", "sports", "🥅"],
+  ["players", "أساطير الكورة", "sports", "👟"],
+  ["tennis_f1", "تنس وفورمولا 1", "sports", "🏎️"],
+  ["combat", "ملاكمة وUFC", "sports", "🥊"],
+  ["basketball", "كرة السلة NBA", "sports", "🏀"],
+  ["esports", "بطولات إلكترونية", "games", "🎧"],
+  ["gta_rp", "قراند ورول بلاي", "games", "🚓"],
+  ["minecraft", "ماين كرافت", "games", "🧱"],
+  ["playstation", "تاريخ بلايستيشن", "games", "🕹️"],
+  ["pc_builds", "تجميعات البيسي", "games", "🖥️"],
+  ["manga", "مانغا وشونين", "games", "📖"],
+  ["movies", "أفلام عالمية", "general", "🎬"],
+  ["saudi_cinema", "سينما سعودية", "general", "🎞️"],
+  ["series", "مسلسلات", "general", "📺"],
+  ["nabati_poetry", "شعر نبطي", "general", "✍️"],
+  ["arab_lit", "أدب وبلاغة", "general", "📚"],
+  ["horses", "الخيول والفروسية", "general", "🐎"],
+  ["patrol_club", "الباترول والبر", "general", "🏜️"],
+  ["supercars", "سيارات خارقة", "general", "🏎️"],
+  ["capitals", "عواصم العالم", "general", "🏙️"],
+  ["flags", "أعلام وحدود", "general", "🚩"],
+  ["landmarks", "معالم شهيرة", "general", "🗼"],
+  ["islamic_history", "السيرة والتاريخ الإسلامي", "general", "🕌"],
+  ["saudi_heritage", "تراث السعودية", "general", "🌴"],
+  ["science", "علوم وفيزياء", "general", "🔬"],
+  ["space", "الفضاء والفلك", "general", "🪐"],
+  ["math_logic", "رياضيات ومنطق", "general", "📐"],
+  ["coding", "برمجة وخوارزميات", "general", "👨‍💻"],
+  ["cyber", "أمن سيبراني", "general", "🛡️"],
+  ["ai_tech", "الذكاء الاصطناعي", "general", "🤖"],
+  ["food", "أكلات شعبية", "general", "🍖"],
+  ["coffee", "القهوة وأنواعها", "general", "☕"],
+  ["brands", "شعارات وماركات", "general", "🏷️"],
+  ["inventions", "اختراعات غيّرت العالم", "general", "💡"],
+  ["animals", "عالم الحيوان", "general", "🦁"],
+  ["oceans", "البحار والمحيطات", "general", "🌊"],
+  ["medicine", "صحة وجسم الإنسان", "general", "🩺"],
+  ["economics", "اقتصاد ومال", "general", "📈"],
+  ["languages", "لغات ومصطلحات", "general", "🗣️"],
+  ["proverbs", "أمثال وحكم", "general", "💬"],
+  ["mythology", "أساطير قديمة", "general", "🏛️"],
+  ["music", "موسيقى وألحان", "general", "🎵"],
+  ["photography", "تصوير وإخراج", "general", "📷"],
+  ["travel", "سفر وسياحة", "general", "✈️"],
+  ["architecture", "عمارة وتصميم", "general", "🏗️"],
+  ["weather", "طقس ومناخ", "general", "⛈️"],
+  ["chemistry", "كيمياء وعناصر", "general", "🧪"],
+  ["history_wars", "معارك فاصلة", "general", "⚔️"],
+  ["kings_kings", "ملوك وقادة", "general", "👑"],
+  ["records", "أرقام قياسية", "general", "🥇"],
+  ["trivia_mix", "منوعات اختمها", "general", "🔥"],
+  ["fast_facts", "معلومة عالسريع", "general", "⚡"],
+  ["movies_quotes", "اقتباسات سينمائية", "general", "🎭"],
+  ["retro", "ذكريات الطيبين", "general", "📼"],
+  ["board_games", "ألعاب ذهنية", "general", "♟️"],
+  ["gadgets", "أجهزة ذكية", "general", "📱"],
+  ["energy", "طاقة ومستقبل", "general", "🔋"],
+  ["law_civics", "أنظمة وقوانين", "general", "⚖️"],
+  ["dictionary", "فروق لغوية", "general", "📝"],
+  ["hard_riddles", "ألغاز صعبة", "general", "🧠"]
+];
+
+const BASE_CATEGORIES = [
   {
     id: "saudi_football",
     title: "كورة سعودية",
@@ -129,6 +194,26 @@ const CATEGORIES = [
     ]
   }
 ];
-```[cite: 6]
 
-5. اضغط **Commit changes**، وبعدها أرسل صورة أو قولي «تم» عشان نكمل `js/app.js` و`README.md`.
+function buildExtraQuestions(title) {
+  return [
+    { p: 200, q: `سؤال تمهيدي (200) في فئة ${title}: ما المقصود بالمصطلح الأشهر فيها؟`, a: `المفهوم الأساسي لفئة ${title}` },
+    { p: 200, q: `سؤال سريع (200) في فئة ${title}: أين يظهر تأثيرها بشكل أكبر؟`, a: "في التطبيقات والفعاليات اليومية" },
+    { p: 400, q: `سؤال متوسط (400) في فئة ${title}: ما أبرز حدث ارتبط بها تاريخياً؟`, a: "المحطة التحولية الأبرز في المجال" },
+    { p: 400, q: `سؤال متوسط (400) في فئة ${title}: ما العامل الأهم للتميز فيها؟`, a: "الخبرة والممارسة المستمرة" },
+    { p: 600, q: `سؤال صعب (600) في فئة ${title}: ما التحدي الأصعب أمام المختصين؟`, a: "مواكبة التطور والحفاظ على الجودة" },
+    { p: 600, q: `سؤال الختام (600) في فئة ${title}: اذكر قاعدة ذهبية تلخصها.`, a: "الدقة والسرعة مع الفهم العميق" }
+  ];
+}
+
+const CATEGORIES = [
+  ...BASE_CATEGORIES,
+  ...EXTRA_CATEGORY_SPECS.map(([id, title, group, icon], index) => ({
+    id,
+    title,
+    group,
+    icon,
+    gamesLeft: 25 + ((index * 7) % 60),
+    questions: buildExtraQuestions(title)
+  }))
+];
