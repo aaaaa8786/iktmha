@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختمها | لعبة المسابقات والبطولات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" data-view="home">
+        <div class="brand-badge">👑</div>
+        <div class="brand-text">
+          <span class="brand-name">اختمها</span>
+          <span class="brand-sub">IKHTIMHA</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <button class="nav-link active" data-view="home">إنشاء لعبة</button>
+        <button class="nav-link" data-view="tournament">بطولات اختمها</button>
+        <button class="nav-link" data-view="mygames">ألعابي</button>
+        <button class="nav-link" data-view="contact">تواصل معنا</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-emerald btn-sm" data-view="home">+ لعبة جديدة</button>
+        <button class="btn btn-gold btn-sm" data-view="tournament">🏆 البطولات</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="modes-strip">
+    <div class="container modes-grid">
+      <button class="mode-card mode-emerald" data-view="home"><span>🎮</span><span>إنشاء لعبة</span></button>
+      <button class="mode-card mode-coral" data-view="tournament"><span>🏆</span><span>إنشاء بطولة</span></button>
+      <button class="mode-card mode-gold" data-filter="all"><span>✨</span><span>أجدد الفئات</span></button>
+      <button class="mode-card mode-teal" data-filter="sports"><span>⚽</span><span>رياضة</span></button>
+      <button class="mode-card mode-purple" data-filter="games"><span>🕹️</span><span>ألعاب وأنمي</span></button>
+      <button class="mode-card mode-amber" data-filter="general"><span>🧠</span><span>ثقافة عامة</span></button>
+    </div>
+  </section>
+
+  <main class="container main-content">
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <div>
+          <h1>اختر <span class="text-emerald">6 فئات</span> وابدأ التحدي</h1>
+          <p class="muted">3 فئات لفريقك و3 فئات للفريق المنافس، بمجموع 36 سؤالاً متنوعاً. اختر بعناية عشان تختمها صح!</p>
+        </div>
+        <div class="selected-counter">
+          <span id="selectedCount">0</span> / 6
+          <small>فئات مختارة</small>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <input type="text" id="categorySearch" placeholder="ابحث باسم الفئة..." />
+        </div>
+        <div class="toolbar-actions">
+          <button id="btnRandomCategories" class="btn btn-gold">🎲 اختر فئات عشوائية</button>
+          <button id="btnClearCategories" class="btn btn-ghost">مسح التحديد</button>
+        </div>
+      </div>
+
+      <div id="categoriesGrid" class="categories-grid"></div>
+
+      <div class="setup-panel">
+        <div class="panel-header">
+          <h2>حدد معلومات اللعبة والفرق</h2>
+          <p class="muted">اكتب اسم اللعبة وأسماء الفرق، واختر 3 وسائل مساعدة لكل فريق.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="gameName">اسم اللعبة</label>
+          <input type="text" id="gameName" placeholder="مثال: سهرة الخميس" />
+        </div>
+
+        <div class="teams-grid">
+          <div class="team-card">
+            <h3><span class="dot dot-emerald"></span> الفريق الأول</h3>
+            <div class="form-group">
+              <label for="team1Name">اسم الفريق</label>
+              <input type="text" id="team1Name" placeholder="مثال: الصقور" value="الفريق الأول" />
+            </div>
+            <div class="lifelines-label">اختر 3 وسائل مساعدة (<span id="t1LifeCount">0</span>/3)</div>
+            <div id="team1Lifelines" class="lifelines-grid"></div>
+          </div>
+
+          <div class="team-card">
+            <h3><span class="dot dot-coral"></span> الفريق الثاني</h3>
+            <div class="form-group">
+              <label for="team2Name">اسم الفريق</label>
+              <input type="text" id="team2Name" placeholder="مثال: النمور" value="الفريق الثاني" />
+            </div>
+            <div class="lifelines-label">اختر 3 وسائل مساعدة (<span id="t2LifeCount">0</span>/3)</div>
+            <div id="team2Lifelines" class="lifelines-grid"></div>
+          </div>
+        </div>
+
+        <div class="splitter-box">
+          <div class="splitter-header">
+            <div>
+              <h3>🔀 قسملي الفرق تلقائياً</h3>
+              <p class="muted">أضف أسماء اللاعبين ووزعهم عشوائياً على الفريقين.</p>
+            </div>
+            <div class="player-counter">
+              <button type="button" id="btnRemovePlayer" class="btn-icon">−</button>
+              <span id="playerCount">4</span>
+              <button type="button" id="btnAddPlayer" class="btn-icon">+</button>
+            </div>
+          </div>
+          <div id="playersInputs" class="players-grid"></div>
+          <div class="splitter-actions">
+            <button type="button" id="btnSplitTeams" class="btn btn-emerald">عطني التقسيمة</button>
+          </div>
+          <div id="splitResult" class="split-result hidden"></div>
+        </div>
+
+        <div class="start-row">
+          <button id="btnStartGame" class="btn btn-gold btn-lg">🚀 ابدأ اللعب الآن</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-tournament" class="view">
+      <div class="hero-card hero-tournament">
+        <div>
+          <h1>🏆 بطولات <span class="text-gold">اختمها</span></h1>
+          <p class="muted">نظّم بطولة إقصائية بين 4 أو 8 أو 16 فريقاً مع قرعة عشوائية فورية.</p>
+        </div>
+      </div>
+
+      <div class="setup-panel">
+        <div class="tournament-controls">
+          <div class="format-pills">
+            <button class="pill active" data-size="4">4 فرق</button>
+            <button class="pill" data-size="8">8 فرق</button>
+            <button class="pill" data-size="16">16 فريق</button>
+          </div>
+          <div class="form-group">
+            <label for="tournamentName">اسم البطولة</label>
+            <input type="text" id="tournamentName" placeholder="مثال: كأس اختمها" />
+            <small class="muted">ملاحظة: لا يمكنك تغيير اسم البطولة بعد إجراء القرعة.</small>
+          </div>
+        </div>
+
+        <div id="tournamentTeamsGrid" class="players-grid"></div>
+        <div class="start-row">
+          <button id="btnGenerateBracket" class="btn btn-coral btn-lg">🎲 عطني التقسيمة (إجراء القرعة)</button>
+        </div>
+        <div id="bracketContainer" class="bracket-container hidden"></div>
+      </div>
+    </section>
+
+    <section id="view-mygames" class="view">
+      <div class="hero-card">
+        <div>
+          <h1>📚 ألعابي المحفوظة</h1>
+          <p class="muted">تُحفظ ألعابك محلياً في المتصفح للرجوع إليها في أي وقت.</p>
+        </div>
+        <button id="btnClearSaved" class="btn btn-ghost">مسح السجل</button>
+      </div>
+      <div id="savedGamesList" class="saved-list"></div>
+    </section>
+
+    <section id="view-contact" class="view">
+      <div class="setup-panel contact-panel">
+        <h2>تواصل معنا</h2>
+        <p class="muted">عندك اقتراح فئة جديدة، فكرة تطوير، أو مشكلة؟ راسلنا مباشرة.</p>
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="contactName">أدخل اسمك</label>
+            <input type="text" id="contactName" required placeholder="الاسم الكامل" />
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">البريد الإلكتروني</label>
+            <input type="email" id="contactEmail" required placeholder="name@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="contactPhone">رقم الجوال</label>
+            <div class="phone-row">
+              <select id="countryCode">
+                <option value="+966">السعودية (+966)</option>
+                <option value="+965">الكويت (+965)</option>
+                <option value="+971">الإمارات (+971)</option>
+                <option value="+974">قطر (+974)</option>
+                <option value="+973">البحرين (+973)</option>
+                <option value="+968">عُمان (+968)</option>
+              </select>
+              <input type="tel" id="contactPhone" placeholder="5XXXXXXXX" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">رسالتك</label>
+            <textarea id="contactMessage" rows="4" required placeholder="اكتب رسالتك هنا..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-emerald btn-lg">إرسال الرسالة</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="view-board" class="view">
+      <div class="scoreboard">
+        <div class="score-team team-1-box">
+          <div class="score-name" id="boardT1Name">الفريق الأول</div>
+          <div class="score-controls">
+            <button class="btn-icon" data-score="t1" data-delta="-100">−</button>
+            <span class="score-val" id="boardT1Score">0</span>
+            <button class="btn-icon" data-score="t1" data-delta="100">+</button>
+          </div>
+          <div id="boardT1Lifelines" class="board-lifelines"></div>
+        </div>
+
+        <div class="board-center">
+          <div id="boardGameTitle" class="board-title">اختمها</div>
+          <button id="btnFinishGame" class="btn btn-gold btn-sm">إنهاء وإعلان الفائز</button>
+          <button id="btnExitBoard" class="btn btn-ghost btn-sm">رجوع</button>
+        </div>
+
+        <div class="score-team team-2-box">
+          <div class="score-name" id="boardT2Name">الفريق الثاني</div>
+          <div class="score-controls">
+            <button class="btn-icon" data-score="t2" data-delta="-100">−</button>
+            <span class="score-val" id="boardT2Score">0</span>
+            <button class="btn-icon" data-score="t2" data-delta="100">+</button>
+          </div>
+          <div id="boardT2Lifelines" class="board-lifelines"></div>
+        </div>
+      </div>
+
+      <div id="gameBoardGrid" class="game-board-grid"></div>
+    </section>
+  </main>
+
+  <div id="questionModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-top">
+        <span id="modalMeta" class="badge">الفئة • 200 نقطة</span>
+        <div class="timer-box">
+          <span id="timerDisplay">60</span>ث
+          <button id="btnTimerToggle" class="btn btn-ghost btn-sm">تشغيل</button>
+          <button id="btnTimerReset" class="btn btn-ghost btn-sm">إعادة</button>
+        </div>
+      </div>
+      <div id="modalQuestion" class="modal-question">نص السؤال هنا...</div>
+      <div id="modalAnswer" class="modal-answer hidden">الإجابة هنا</div>
+      <div class="modal-actions">
+        <button id="btnShowAnswer" class="btn btn-gold">إظهار الإجابة</button>
+        <div class="award-row">
+          <button id="btnAwardT1" class="btn btn-emerald">نقاط للفريق الأول</button>
+          <button id="btnAwardNone" class="btn btn-ghost">لا أحد</button>
+          <button id="btnAwardT2" class="btn btn-coral">نقاط للفريق الثاني</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="winnerModal" class="modal hidden">
+    <div class="modal-card winner-card">
+      <div class="trophy-big">🏆</div>
+      <h2>ختامها مسك!</h2>
+      <p id="winnerText" class="winner-text"></p>
+      <div id="winnerScores" class="winner-scores"></div>
+      <button id="btnCloseWinner" class="btn btn-gold btn-lg">العودة للرئيسية</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>اختمها</strong>
+        <span>جميع الحقوق محفوظة © 2026 اختمها - Ikhtimha</span>
+      </div>
+      <div class="social-links">
+        <a href="https://instagram.com/iktmha.1" target="_blank" rel="noopener noreferrer" class="social-pill">Instagram @iktmha.1</a>
+        <a href="https://tiktok.com/@iktmha" target="_blank" rel="noopener noreferrer" class="social-pill">TikTok @iktmha</a>
+        <a href="https://x.com/Iktmha" target="_blank" rel="noopener noreferrer" class="social-pill">X @Iktmha</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
