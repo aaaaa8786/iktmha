@@ -9,8 +9,8 @@ const LIFELINES = [
 
 const EXTRA_CATEGORY_SPECS = [
   ["world_football", "كورة عالمية", "sports", "🌍"],
-  ["ucl", "دوري الأبطال", "sports", "🏆"],
-  ["world_cup", "كأس العالم", "sports", "🥅"],
+  ["ucl", "فيصل السنيد ابوياسر", "sports", "🏆"],
+  ["world_cup", "ياسر السنيد ابوعبدالله", "sports", "🥅"],
   ["players", "أساطير الكورة", "sports", "👟"],
   ["tennis_f1", "تنس وفورمولا 1", "sports", "🏎️"],
   ["combat", "ملاكمة وUFC", "sports", "🥊"],
