@@ -17,7 +17,7 @@
 3. اختر الفرع `main` والمجلد `/root` ثم اضغط **Save**.
 
 ## الحقوق والحسابات
-- جميع الحقوق محفوظة © 2026 اختمها - Ikhtimha
+- جميع الحقوق محفوظة © 2026 فيصل - Ikhtimha
 - Instagram: [@iktmha.1](https://instagram.com/iktmha.1)
 - TikTok: [@iktmha](https://tiktok.com/@iktmha)
 - X: [@Iktmha](https://x.com/Iktmha)
